@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мероприятия — внутренний сервис</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__mark"></span>
+      <h1>Внутренние мероприятия</h1>
+    </div>
+    <nav class="nav" id="nav-auth">
+      <button type="button" class="link" data-view="events">Каталог</button>
+      <span id="guest-actions">
+        <button type="button" class="btn btn--ghost" data-view="login">Вход</button>
+        <button type="button" class="btn" data-view="register">Регистрация</button>
+      </span>
+      <span id="user-actions" hidden>
+        <span class="user-chip" id="user-label"></span>
+        <button type="button" class="btn btn--ghost" data-view="my-events" id="btn-my-events" hidden>Мои мероприятия</button>
+        <button type="button" class="btn" data-view="create-event" id="btn-create" hidden>Создать</button>
+        <button type="button" class="btn btn--ghost" id="btn-logout">Выйти</button>
+      </span>
+    </nav>
+  </header>
+
+  <main class="main">
+    <p class="flash" id="flash" role="status" hidden></p>
+
+    <section id="view-events" class="view">
+      <div class="toolbar">
+        <h2>Актуальные мероприятия</h2>
+        <label class="toggle">
+          <input type="checkbox" id="filter-upcoming" checked />
+          Только не прошедшие
+        </label>
+      </div>
+      <div id="events-grid" class="grid"></div>
+      <p class="empty" id="events-empty" hidden>Нет мероприятий по выбранным условиям.</p>
+    </section>
+
+    <section id="view-login" class="view" hidden>
+      <div class="panel panel--narrow">
+        <h2>Вход</h2>
+        <form id="form-login" class="form">
+          <label>Логин <input name="username" required autocomplete="username" /></label>
+          <label>Пароль <input name="password" type="password" required autocomplete="current-password" /></label>
+          <button type="submit" class="btn btn--block">Войти</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-register" class="view" hidden>
+      <div class="panel panel--narrow">
+        <h2>Регистрация</h2>
+        <p class="hint">Первый зарегистрированный пользователь получает роль <strong>организатора</strong> и может создавать мероприятия.</p>
+        <form id="form-register" class="form">
+          <label>Логин <input name="username" required minlength="3" autocomplete="username" /></label>
+          <label>Email <input name="email" type="email" required autocomplete="email" /></label>
+          <label>ФИО <input name="full_name" required /></label>
+          <label>Пароль <input name="password" type="password" required minlength="6" autocomplete="new-password" /></label>
+          <button type="submit" class="btn btn--block">Зарегистрироваться</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-create-event" class="view" hidden>
+      <div class="panel">
+        <h2>Новое мероприятие</h2>
+        <form id="form-event" class="form form--grid">
+          <label class="span-2">Название <input name="title" required maxlength="300" /></label>
+          <label class="span-2">Описание <textarea name="description" rows="3"></textarea></label>
+          <label class="span-2">Место <input name="location" required maxlength="300" /></label>
+          <label>Начало <input name="starts_at" type="datetime-local" required /></label>
+          <label>Окончание <input name="ends_at" type="datetime-local" required /></label>
+          <label>Макс. участников <input name="max_participants" type="number" min="1" max="10000" value="30" required /></label>
+          <div class="form-actions span-2">
+            <button type="submit" class="btn">Сохранить</button>
+            <button type="button" class="btn btn--ghost" data-view="events">Отмена</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-my-events" class="view" hidden>
+      <h2>Мои мероприятия (организатор)</h2>
+      <div id="my-events-grid" class="grid"></div>
+      <p class="empty" id="my-events-empty" hidden>Вы ещё не создали мероприятий.</p>
+    </section>
+
+    <section id="view-detail" class="view" hidden>
+      <button type="button" class="back-link" id="detail-back">← Назад к каталогу</button>
+      <div class="panel detail" id="detail-panel"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Внутренний сервис учёта мероприятий · FastAPI + SQLite</span>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
